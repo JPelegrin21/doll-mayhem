@@ -23,6 +23,12 @@ export default function TabLayout() {
       <Tabs.Screen name="second-hand" options={{ title: 'Second Hand' }} />
       <Tabs.Screen name="custom" options={{ title: 'Custom' }} />
       <Tabs.Screen name="assets" options={{ title: 'Assets' }} />
+      {/* SUGERENCIA: Perfiles de artistas/makers — la gente compra a personas, no a catálogos */}
+      {/* <Tabs.Screen name="makers" options={{ title: 'Makers' }} /> */}
+      {/* SUGERENCIA: Feed visual de muñecas terminadas — descubrimiento e inspiración */}
+      {/* <Tabs.Screen name="gallery" options={{ title: 'Gallery' }} /> */}
+      {/* SUGERENCIA: Lista de deseos del usuario — retención básica en producto visual */}
+      {/* <Tabs.Screen name="wishlist" options={{ title: 'Wishlist' }} /> */}
     </Tabs>
   );
 }

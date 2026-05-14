@@ -1,12 +1,17 @@
 import { Colors } from '@/constants/colors';
-import { StyleSheet, Text, View } from 'react-native';
+import { Redirect } from 'expo-router';
+import { StyleSheet, /*Text, View*/ } from 'react-native';
+
+// export default function HomeScreen() {
+//   return (
+//     <View style={styles.container}>
+//       <Text style={styles.title}>Doll Mayhem</Text>
+//     </View>
+//   );
+// }
 
 export default function HomeScreen() {
-  return (
-    <View style={styles.container}>
-      <Text style={styles.title}>Doll Mayhem</Text>
-    </View>
-  );
+  return <Redirect href="/(auth)/login" />;
 }
 
 const styles = StyleSheet.create({
