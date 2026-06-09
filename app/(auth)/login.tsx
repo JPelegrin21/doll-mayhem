@@ -1,55 +1,44 @@
 import { Colors } from '@/constants/colors';
-import * as AuthSession from 'expo-auth-session';
+import { useAuthStore } from '@/src/store/authStore';
 import * as Google from 'expo-auth-session/providers/google';
 import { router } from 'expo-router';
 import * as WebBrowser from 'expo-web-browser';
 import { useEffect } from 'react';
-import { Platform, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
+import { StyleSheet, Text, TouchableOpacity, View } from 'react-native';
 
 WebBrowser.maybeCompleteAuthSession();
 
-// En web, expo-auth-session requiere webClientId — mientras no tengamos credenciales
-// reales, se usa este bypass para poder iterar UI sin bloqueo.
-const IS_WEB_DEV = Platform.OS === 'web' && __DEV__;
-
-function LoginScreenMobile() {
-    const [request, response, promptAsync] = Google.useAuthRequest({
+export default function LoginScreen() {
+    const setToken = useAuthStore((s) => s.setToken);
+    const [_request, response, _promptAsync] = Google.useAuthRequest({
         webClientId: process.env.EXPO_PUBLIC_GOOGLE_CLIENT_ID_WEB,
         iosClientId: process.env.EXPO_PUBLIC_GOOGLE_CLIENT_ID_IOS,
-        redirectUri: AuthSession.makeRedirectUri(),
     });
 
     useEffect(() => {
         if (response?.type === 'success') {
+            const token = response.authentication?.accessToken ?? '';
+            setToken(token);
+            // TODO: cuando Doll.Server esté listo, sustituir por:
+            // const idToken = response.authentication?.idToken;
+            // await authApi.loginWithGoogle(idToken); → servidor pone httpOnly cookie
+            // authStore.setAuthenticated(true)        → ya no se guarda token aquí
             router.replace('/(tabs)');
         }
-    }, [response]);
+    }, [response, setToken]);
 
-    return (
-        <TouchableOpacity
-            style={styles.button}
-            onPress={() => promptAsync()}
-            disabled={!request}>
-            <Text style={styles.buttonText}>Login with Google</Text>
-        </TouchableOpacity>
-    );
-}
-
-export default function LoginScreen() {
     return (
         <View style={styles.container}>
             <Text style={styles.title}>Doll{'\n'}Mayhem</Text>
             <Text style={styles.subtitle}>Your gothic doll universe</Text>
 
-            {IS_WEB_DEV ? (
-                <TouchableOpacity
-                    style={[styles.button, styles.buttonDev]}
-                    onPress={() => router.replace('/(tabs)')}>
-                    <Text style={styles.buttonText}>Dev bypass →</Text>
-                </TouchableOpacity>
-            ) : (
-                <LoginScreenMobile />
-            )}
+            {/* TODO: restaurar onPress={() => promptAsync()} y disabled={!request} cuando el QR funcione */}
+            {/* TODO: cuando Doll.Server esté listo, el setToken('dev-token') debe sustituirse por la llamada real a authApi y guardar el estado en Zustand via authStore */}
+            <TouchableOpacity
+                style={styles.button}
+                onPress={() => { setToken('dev-token'); router.replace('/(tabs)'); }}>
+                <Text style={styles.buttonText}>Login with Google</Text>
+            </TouchableOpacity>
         </View>
     );
 }
@@ -88,11 +77,6 @@ const styles = StyleSheet.create({
         shadowOffset: { width: 4, height: 4 },
         shadowOpacity: 1,
         shadowRadius: 0,
-    },
-    buttonDev: {
-        backgroundColor: Colors.surface,
-        borderWidth: 1,
-        borderColor: Colors.primary,
     },
     buttonText: {
         fontFamily: 'SpaceGrotesk_700Bold',

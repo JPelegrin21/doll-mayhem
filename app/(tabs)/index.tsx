@@ -1,17 +1,13 @@
 import { Colors } from '@/constants/colors';
-import { Redirect } from 'expo-router';
-import { StyleSheet, /*Text, View*/ } from 'react-native';
+import { StyleSheet, Text, View } from 'react-native';
 
-// export default function HomeScreen() {
-//   return (
-//     <View style={styles.container}>
-//       <Text style={styles.title}>Doll Mayhem</Text>
-//     </View>
-//   );
-// }
-
+// TODO: añadir guard de auth cuando tengamos estado de sesión real
 export default function HomeScreen() {
-  return <Redirect href="/(auth)/login" />;
+  return (
+    <View style={styles.container}>
+      <Text style={styles.title}>Doll Mayhem</Text>
+    </View>
+  );
 }
 
 const styles = StyleSheet.create({
