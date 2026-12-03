@@ -1,50 +1,37 @@
-# Welcome to your Expo app 👋
+# Doll Mayhem
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+App móvil multiplataforma (iOS, Android y web) en **React Native + Expo** para la comunidad de muñecas de estilo gótico: compraventa de segunda mano, encargos personalizados y recursos para *makers*.
 
-## Get started
+> Estado: en desarrollo. Ya están la navegación, el sistema de diseño, el flujo de autenticación y la estructura de pantallas; el backend propio (*Doll.Server*) está en preparación.
 
-1. Install dependencies
+## Qué incluye
 
-   ```bash
-   npm install
-   ```
+- **Expo Router** con rutas basadas en archivos y *typed routes*: grupo `(auth)` para el login y grupo `(tabs)` con las secciones Home, Second Hand, Custom y Assets.
+- **Auth guard** global: redirige al login si no hay sesión y a las pestañas si ya la hay.
+- **Login con Google** mediante `expo-auth-session` (OAuth), con IDs de cliente por variables de entorno.
+- **Estado global con Zustand** (`authStore`).
+- **Sistema de diseño propio**: paleta oscura con acentos rosa neón y morado, tipografías Epilogue y Space Grotesk cargadas antes de ocultar el *splash*.
+- Nueva arquitectura de React Native y React Compiler activados.
 
-2. Start the app
+## Siguientes pasos previstos
 
-   ```bash
-   npx expo start
-   ```
+- Conectar con *Doll.Server*: el servidor validará el *ID token* de Google y emitirá un JWT en cookie `HttpOnly`, de modo que la app no guarde tokens.
+- Secciones de perfiles de *makers*, galería y lista de deseos.
 
-In the output, you'll find options to open the app in a
-
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
-
-You can start developing by editing the files inside the **app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
-
-## Get a fresh project
-
-When you're ready, run:
+## Ejecutar
 
 ```bash
-npm run reset-project
+npm install
+npx expo start
 ```
 
-This command will move the starter code to the **app-example** directory and create a blank **app** directory where you can start developing.
+Variables de entorno (archivo `.env`):
 
-## Learn more
+```bash
+EXPO_PUBLIC_GOOGLE_CLIENT_ID_WEB=...
+EXPO_PUBLIC_GOOGLE_CLIENT_ID_IOS=...
+```
 
-To learn more about developing your project with Expo, look at the following resources:
+## Stack
 
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
-
-## Join the community
-
-Join our community of developers creating universal apps.
-
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+Expo SDK 54 · React Native 0.81 · React 19 · TypeScript · Expo Router · Zustand · expo-auth-session · React Native Reanimated
